@@ -154,6 +154,22 @@ a.tile:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px color-mix(i
 .lsn .dot{width:30px;height:30px;border-radius:10px;flex:none;display:grid;place-items:center;font-size:14px;font-weight:700;background:var(--soft);color:var(--muted)}
 .lsn .done .dot{background:var(--c);color:#fff}
 .lesson{display:grid;gap:20px}
+.lesson{background:var(--pat),linear-gradient(160deg,#14213d,#1c2d52);color:#fff;border-radius:24px;padding:clamp(18px,3vw,32px);border-bottom:4px solid var(--gold);box-shadow:0 18px 40px -26px #0b1030}
+.lesson .muted{color:#c9d2e6}.lesson h2,.lesson h3{color:#fff}
+.lesson .arw,.lesson b{color:#f2c94c}
+.lesson .ar,.lesson .arw{font-family:var(--far);font-size:1.12em}
+.lesson .matn{background:rgba(255,255,255,.06);border-color:rgba(226,185,85,.65)}
+.lesson .matn::before{border-color:rgba(226,185,85,.35)}
+.lesson .matn small{background:var(--gold);color:#14213d}
+.lesson .matn p{color:#fff;font-weight:700}
+.lesson .pts li{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);border-inline-start-color:var(--gold);color:#fff;unicode-bidi:normal}
+.lesson .pts li b{color:#f2c94c}
+.lesson .tablewrap{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.14)}
+.lesson th{background:rgba(255,255,255,.08);color:#c9d2e6;border-color:rgba(255,255,255,.14)}
+.lesson td{border-color:rgba(255,255,255,.1);color:#fff}
+.lesson td.ar{color:#f2c94c}.lesson td.muted{color:#dbe2f0}
+.lesson .btn:not(.ghost){background:var(--gold);color:#14213d;box-shadow:0 4px 0 #8a6a1c}
+.lesson .btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
 .matn{position:relative;border-radius:22px;padding:28px clamp(18px,3vw,36px);background:color-mix(in srgb,var(--c) 9%,var(--paper));border:2px solid color-mix(in srgb,var(--c) 45%,transparent)}
 .matn::before{content:"";position:absolute;inset:7px;border:1px dashed color-mix(in srgb,var(--c) 40%,transparent);border-radius:16px;pointer-events:none}
 .matn small{display:inline-block;font-size:12.5px;font-weight:600;color:#fff;background:var(--c);padding:3px 10px;border-radius:999px;margin-bottom:10px}
@@ -363,13 +379,15 @@ function viewLevel(i){const L=lv(i),c=COL[i];
   <div class="seg" role="tablist">${[['learn','book'],['cards','cards'],['quiz',allRead(i)?'star':'lock']].map(([k,n])=>`<button role="tab" aria-selected="${ui.tab===k}" class="${ui.tab===k?'on':''}" data-tab="${k}">${ic(n,18)}${t(k)}</button>`).join('')}</div>
   <div id="pane">${ui.tab==='learn'?paneLearn(i):ui.tab==='cards'?paneCards(i):paneQuiz(i)}</div></div></section>`}
 
+const D=()=>S.lang==='ar'?'rtl':'ltr';
+const AW=h=>S.lang==='ar'?h:h.split(/(<[^>]*>)/).map(p=>p[0]==='<'?p:p.replace(/[\u0600-\u06FF](?:[\u0600-\u06FF\u064B-\u065F\u0670\s،]*[\u0600-\u06FF\u064B-\u065F\u0670])?/g,m=>`<span class="arw" dir="rtl">${m}</span>`)).join('');
 function paneLearn(i){const L=lv(i);const j=Math.min(ui.lesson,L.lessons.length-1),s=L.lessons[j],done=S.read[i+'-'+j];const mean=s.e.some(r=>r[1]);
   return `<div class="learn"><div class="lsn">${L.lessons.map((x,k)=>`<button class="${k===j?'on':''} ${S.read[i+'-'+k]?'done':''}" data-lesson="${k}"><span class="dot">${S.read[i+'-'+k]?ic('check',16):k+1}</span><span>${esc(x.t)}</span></button>`).join('')}</div>
   <article class="lesson"><div><span class="sm muted">${t('lessonOf',j+1,L.lessons.length)}</span><h2>${esc(s.t)}</h2></div>
   <div class="matn"><small>${t('fromMatn')}</small><p>${s.m}</p></div>
-  <p class="expl" dir="auto">${s.x}</p>
-  <div><h3 style="margin-bottom:10px">${t('keyPts')}</h3><ul class="pts">${s.p.map(x=>`<li dir="auto">${x}</li>`).join('')}</ul></div>
-  <div><h3 style="margin-bottom:10px">${t('examples')}</h3><div class="tablewrap"><table class="stack"><thead><tr><th>${t('cAr')}</th>${mean?`<th>${t('cMean')}</th>`:''}<th>${t('cNote')}</th></tr></thead><tbody>${s.e.map(r=>`<tr><td class="ar">${r[0]}</td>${mean?`<td dir="auto">${esc(r[1])}</td>`:''}<td class="muted" dir="auto">${r[2]}</td></tr>`).join('')}</tbody></table></div></div>
+  <p class="expl" dir="${D()}">${AW(s.x)}</p>
+  <div><h3 style="margin-bottom:10px">${t('keyPts')}</h3><ul class="pts">${s.p.map(x=>`<li dir="${D()}">${AW(x)}</li>`).join('')}</ul></div>
+  <div><h3 style="margin-bottom:10px">${t('examples')}</h3><div class="tablewrap"><table class="stack"><thead><tr><th>${t('cAr')}</th>${mean?`<th>${t('cMean')}</th>`:''}<th>${t('cNote')}</th></tr></thead><tbody>${s.e.map(r=>`<tr><td class="ar">${r[0]}</td>${mean?`<td dir="auto">${esc(r[1])}</td>`:''}<td class="muted" dir="${D()}">${AW(r[2])}</td></tr>`).join('')}</tbody></table></div></div>
   <div class="lfoot">${done?`<span class="pill ok">${ic('check',16)} ${t('learned')}</span>`:`<button class="btn" data-act="read">${t('markL')}</button>`}
    ${j<L.lessons.length-1?`<button class="btn ghost" data-lesson="${j+1}">${t('nextL')} ${fwd()}</button>`:allRead(i)?`<button class="btn ghost" data-tab="quiz">${t('takeQ')} ${fwd()}</button>`:`<span class="sm muted">${t('learnAll')}</span>`}</div>
   </article></div>`}
