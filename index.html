@@ -205,6 +205,13 @@ td.ar{font-size:23px;color:color-mix(in srgb,var(--c) 45%,#fff);text-align:right
 .fc .back .ar{font-size:26px;color:color-mix(in srgb,var(--c) 45%,#fff)}
 .fbtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .btn.again{--c:var(--fire)}.btn.got{--c:var(--leaf)}
+.fc .front{background:radial-gradient(ellipse 60% 55% at 50% 48%,color-mix(in srgb,var(--c) 62%,#0b1030) 35%,transparent 100%),var(--pat),linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 50%,#0b1030));border:2px solid color-mix(in srgb,var(--gold) 55%,transparent)}
+.fc .front .ar{color:#f2c94c;font-weight:700;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.fc .front span{color:#fff;opacity:.9}
+.fc .back{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 58%,#0b1030),color-mix(in srgb,var(--c) 34%,#0b1030));border:2px solid color-mix(in srgb,var(--gold) 55%,transparent)}
+.fc .back p{color:#fff;font-size:19px;line-height:1.7}
+.fc .back .ar{color:#f2c94c;font-weight:700;font-size:30px}
+.fc .back .arw{color:#f2c94c;font-weight:700;font-family:var(--far);font-size:1.15em}
 /* quiz */
 .quiz{display:grid;gap:18px;max-width:780px}
 .qtop{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
@@ -407,7 +414,7 @@ function deckHTML(d){if(!d.list.length)return `<div class="card lockmsg"><h3>${t
   if(d.pos>=d.list.length)return `<div class="card result"><h2>${t('deckDone')}</h2><p style="margin:0">${t('deckTxt',d.got,d.list.length)}</p><button class="btn" data-act="redeck">${t('goAgain')}</button></div>`;
   const k=d.list[d.pos],[li,ci]=k.split('-').map(Number),c=lv(li).cards[ci],box=S.cards[k]||0;
   return `<div class="flash" style="--c:${COL[li]}"><div class="qtop" style="width:min(580px,100%)"><span class="sm muted">${t('cardOf',d.pos+1,d.list.length)}</span><span style="display:flex;gap:6px;flex-wrap:wrap">${LEVELS[li].cards[ci][3]?`<span class="pill"><span class="dot t${LEVELS[li].cards[ci][3]}"></span>${TIER(LEVELS[li].cards[ci][3])}</span>`:''}<span class="pill ${box>=MASTER?'ok':'go'}">${box>=MASTER?t('mastered'):t('strength',box,MASTER)}</span></span></div>
-  <button class="fc ${d.flip?'flip':''}" data-act="flip"><div class="in"><div class="face front"><div class="ar">${c[0]}</div><span>${t('tap')}</span></div><div class="face back"><p dir="auto">${c[1]}</p><div class="ar">${c[2]}</div></div></div></button>
+  <button class="fc ${d.flip?'flip':''}" data-act="flip"><div class="in"><div class="face front"><div class="ar">${c[0]}</div><span>${t('tap')}</span></div><div class="face back"><p dir="${D()}">${AW(c[1])}</p><div class="ar">${c[2]}</div></div></div></button>
   <div class="fbtns">${d.flip?`<button class="btn again" data-act="again">${t('again')}</button><button class="btn got" data-act="got">${t('knew')}</button>`:`<button class="btn" data-act="flip">${t('show')}</button>`}</div>
   <p class="sm muted" style="margin:0">${t('kbd')}</p></div>`}
 
