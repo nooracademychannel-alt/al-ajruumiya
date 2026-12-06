@@ -476,23 +476,24 @@ function render(){const r=route(),key=r.v+(r.i??'');
   applyLang();nav();
   $('#app').innerHTML=r.v==='level'?viewLevel(r.i):r.v==='review'?viewReview():r.v==='progress'?viewProgress():viewHome()}
 window.addEventListener('hashchange',render);
-function setLang(l){if(!UI[l])return;S.lang=l;S.langSet=true;save();render()}
+function setLang(l){if(!UI[l])return;GC('language/'+l);S.lang=l;S.langSet=true;save();render()}
 
+function GC(p){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:p,title:p,event:true})}catch(e){}}
 function act(a){const r=route(),i=r.i,d=ui.deck,z=ui.quiz;
-  if(a==='read'){S.read[i+'-'+ui.lesson]=true;addXP(10,'l');toast(t('tLearned'));if(ui.lesson<LEVELS[i].lessons.length-1)ui.lesson++}
+  if(a==='read'){GC('lesson-learned/level-'+(i+1));S.read[i+'-'+ui.lesson]=true;addXP(10,'l');toast(t('tLearned'));if(ui.lesson<LEVELS[i].lessons.length-1)ui.lesson++}
   else if(a==='flip'){d.flip=!d.flip}
-  else if(a==='again'||a==='got'){const k=d.list[d.pos];if(a==='got'){S.cards[k]=Math.min(5,(S.cards[k]||0)+1);d.got++;addXP(2,'c')}else{S.cards[k]=Math.max(0,(S.cards[k]||0)-1);save()}d.pos++;d.flip=false}
+  else if(a==='again'||a==='got'){const k=d.list[d.pos];if(d.pos===0)GC('flashcards-studied/level-'+(i+1));if(a==='got'){S.cards[k]=Math.min(5,(S.cards[k]||0)+1);d.got++;addXP(2,'c')}else{S.cards[k]=Math.max(0,(S.cards[k]||0)-1);save()}d.pos++;d.flip=false}
   else if(a==='redeck'){ui.deck=null}
   else if(a==='next'){z.pos++;z.pick=null;if(z.pos>=z.qs.length)finishQuiz(i,z)}
   else if(a==='retry'){ui.quiz=null}
   else if(a==='reset1'){$('#reset').innerHTML=`<span>${t('resetW')}</span><button class="btn" style="--c:var(--bad)" data-act="reset2">${t('yes')}</button><button class="btn soft" data-act="cancel">${t('cancel')}</button>`;return}
   else if(a==='reset2'){const l=S.lang;S=fresh();S.lang=l;S.langSet=true;save();toast(t('tReset'))}
   render()}
-function finishQuiz(i,z){if(z.m!=='test'){const p=Math.round(z.right/z.qs.length*100),k=i+'-'+z.m;S.prac=S.prac||{};S.prac[k]=Math.max(S.prac[k]||0,p);if(p>=PASS)confetti();addXP(0,'q');return}
+function finishQuiz(i,z){GC('quiz-finished/level-'+(i+1)+'/'+(z.m==='test'?'level-test':['','basic','medium','advanced'][z.m]));if(z.m!=='test'){const p=Math.round(z.right/z.qs.length*100),k=i+'-'+z.m;S.prac=S.prac||{};S.prac[k]=Math.max(S.prac[k]||0,p);if(p>=PASS)confetti();addXP(0,'q');return}
   const pct=Math.round(z.right/z.qs.length*100),q=S.quiz[i]||{best:0,tries:0,passed:false},was=q.passed;
   q.tries++;q.best=Math.max(q.best,pct);if(pct>=PASS)q.passed=true;S.quiz[i]=q;
   if(pct>=PASS)confetti();
-  if(q.passed&&!was){addXP(30,'q');toast(i===N-1?t('tComplete'):t('tUnlock',i+2));if(allDone()&&!S.done){S.done=Date.now();save()}}else addXP(0,'q')}
+  if(q.passed&&!was){GC('level-passed/level-'+(i+1));addXP(30,'q');toast(i===N-1?t('tComplete'):t('tUnlock',i+2));if(allDone()&&!S.done){S.done=Date.now();save()}}else addXP(0,'q')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act],[data-tab],[data-lesson],[data-pick],[data-lang],[data-qmode],[data-cmode]');if(!b||b.disabled)return;
   if(b.dataset.lang){setLang(b.dataset.lang);return}
   if(b.dataset.qmode){const m=b.dataset.qmode;ui.qmode=m==='test'?'test':+m;ui.quiz=null;render();$('.tiers')?.scrollIntoView({block:'nearest'});return}
@@ -510,5 +511,6 @@ document.addEventListener('keydown',e=>{if(e.target.matches('input,select,textar
 render();
 }
 </script>
+<script data-goatcounter="https://nooracademy.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
