@@ -115,7 +115,7 @@ a.tile:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px color-mix(i
 .tile-b .row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .tile-b b{font-size:17px}
 .bar{height:9px;border-radius:99px;background:var(--soft);overflow:hidden;margin-top:6px}.bar>i{display:block;height:100%;border-radius:inherit;background:var(--c,var(--b2))}
-.tile.locked .tile-top{filter:grayscale(1) brightness(.85)}
+.tile.locked .tile-top{filter:saturate(.45) brightness(.92);opacity:.85}
 .tile.locked .tile-b{opacity:.7}
 .lockbadge{position:absolute;inset-block-start:10px;inset-inline-start:10px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.35);display:grid;place-items:center}
 .lockbadge svg.i{width:16px;height:16px}
@@ -259,7 +259,7 @@ td.ar{font-size:23px;color:var(--c);text-align:right;white-space:nowrap}
 <script>
 {
 const KEY='noor-ajr-v1',PASS=70,MASTER=3,N=LEVELS.length;
-const COL=['#1f3a68','#14213d','#2b4c7e','#1b2f52','#24477a','#162a4a','#2f5288','#1a3358','#25406e','#132544','#2a4a80'];
+const COL=['#1f3a68','#0f766e','#9f1239','#6d28d9','#c2410c','#15803d','#0e7490','#a21caf','#b45309','#4338ca','#be123c'];
 const LOC={en:'en',ar:'ar',fr:'fr',so:'so'};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
