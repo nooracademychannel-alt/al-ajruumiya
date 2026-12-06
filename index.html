@@ -286,6 +286,7 @@ td.ar{font-size:23px;color:color-mix(in srgb,var(--c) 45%,#fff);text-align:right
 <script src="more.js?v=4"></script>
 <script src="fill.js?v=4"></script>
 <script src="ayat.js?v=4"></script>
+<script src="certs.js?v=5"></script>
 <script>
 {
 const KEY='noor-ajr-v1',PASS=80,MASTER=3,N=LEVELS.length;
@@ -434,7 +435,7 @@ function paneQuiz(i){if(!allRead(i))return `<div class="card lockmsg"><h3>${t('f
     <div class="fbtns" style="justify-content:flex-start">${z.m<3&&pct>=PASS?`<button class="btn" data-qmode="${z.m+1}">${t('harder')} ${fwd()}</button>`:''}<button class="btn ${z.m<3&&pct>=PASS?'ghost':''}" data-act="retry">${t('retry')}</button><button class="btn ghost" data-qmode="test">${t('mTest')}</button></div></div>`}
   if(z.pos>=z.qs.length){const pct=Math.round(z.right/z.qs.length*100),ok=pct>=PASS,last=i===N-1;
     return quizBar(i)+`<div class="card result"><span class="sm muted">${t('result')}</span><div class="score">${pct}%</div><p style="margin:0">${t('corrOf',z.right,z.qs.length)} ${ok?(last?t('allDoneTxt'):t('nowOpen',i+2)):t('needP',PASS)}</p>
-    <div class="fbtns" style="justify-content:flex-start">${ok?(last?`<a class="btn" href="#progress">${t('seeCert')}</a>`:`<a class="btn" style="--c:${COL[i+1]}" href="#level-${i+2}">${t('goLv',i+2)} ${fwd()}</a>`):`<button class="btn" data-act="retry">${t('retry')}</button>`}<button class="btn ghost" data-tab="learn">${t('revL')}</button></div></div>`}
+    <div class="fbtns" style="justify-content:flex-start">${ok?(last?`<a class="btn" href="#progress">${t('seeCert')}</a>`:`<a class="btn" style="--c:${COL[i+1]}" href="#level-${i+2}">${t('goLv',i+2)} ${fwd()}</a>`):`<button class="btn" data-act="retry">${t('retry')}</button>`}${ok?`<button class="btn" style="--c:#b8860b" data-cert="${i}">🎓 ${CERT.s('view')}</button>`:''}<button class="btn ghost" data-tab="learn">${t('revL')}</button></div></div>`}
   const it=z.qs[z.pos],q=lv(i).quiz[it.qi],ans=it.order.indexOf(q[2]),A='ABCD',dq=LEVELS[i].quiz[it.qi][4],fill=LEVELS[i].quiz[it.qi][5]==='fill',fs=fill?q[0].split('|'):null;
   return quizBar(i)+`<div class="quiz" data-qi="${it.qi}"><div class="qtop"><span class="sm muted">${t('qOf',z.pos+1,z.qs.length)}</span><span style="display:flex;gap:6px;flex-wrap:wrap">${dq?`<span class="pill"><span class="dot t${dq}"></span>${TIER(dq)}</span>`:''}<span class="pill go">${t('nCorr',z.right)}</span></span></div>
   <div class="bar"><i style="width:${z.pos/z.qs.length*100}%"></i></div>
@@ -455,7 +456,7 @@ function viewProgress(){const ds=[...Array(28)].map((_,i)=>dayAgo(27-i)),tot=LEV
    <div class="stat"><span class="ic" style="background:var(--sky)">${ic('book')}</span><div><b>${lr}/${tot}</b><span>${t('lStat')}</span></div></div>
    <div class="stat"><span class="ic" style="background:var(--leaf)">${ic('cards')}</span><div><b>${mc}/${totc}</b><span>${t('cStat')}</span></div></div></div></div></section>
   <section class="band"><div class="wrap stack-g">
-  ${allDone()?certHTML():''}
+  ${CERT.section()}
   <div class="two"><div class="card week"><h3>${t('last7')}</h3>${weekChart()}</div>
   <div class="card" style="display:grid;gap:12px;align-content:start"><h3>${t('last4')}</h3><div class="heat">${ds.map((d,i)=>`<i class="${i===27?'t':''}" style="background:${shade(xpOn(dkey(d)))}" title="${dkey(d)}: ${xpOn(dkey(d))} XP"></i>`).join('')}</div><div class="legend">${t('less')} <i style="background:var(--soft)"></i><i style="background:${shade(S.goal*.2)}"></i><i style="background:${shade(S.goal*.6)}"></i><i style="background:${shade(S.goal)}"></i> ${t('met')}</div></div></div>
   <div class="card"><h3 style="margin-bottom:10px">${t('levels')}</h3><div class="tablewrap" style="border:0"><table class="lvtable"><thead><tr><th>${t('colLv')}</th><th>${t('colL')}</th><th>${t('colC')}</th><th>${t('colQ')}</th></tr></thead><tbody>${LEVELS.map((_,i)=>{const L=lv(i),q=S.quiz[i];return `<tr><td><span class="sw" style="background:${COL[i]}"></span><b>${i+1}.</b> ${esc(L.en)}</td><td>${readCount(i)}/${L.lessons.length}</td><td>${mastered(i)}/${L.cards.length}</td><td>${q?`${q.best}%${q.passed?' ✓':''}`:unlocked(i)?t('notTaken'):t('locked')}</td></tr>`}).join('')}</tbody></table></div></div>
@@ -468,6 +469,7 @@ function viewProgress(){const ds=[...Array(28)].map((_,i)=>dayAgo(27-i)),tot=LEV
 function certHTML(){const d=S.done?new Date(S.done):new Date();let ds;try{ds=d.toLocaleDateString(LOC[S.lang],{year:'numeric',month:'long',day:'numeric'})}catch(e){ds=d.toDateString()}
   return `<div class="cert"><span class="logo" style="width:84px;height:84px"><img src="logo-256.png" alt="Noor Academy Channel"></span><span class="sm muted">Noor Academy · ${t('certH')}</span><div class="ar" style="font-size:30px;color:var(--b1)">متن الآجرّوميّة</div><p style="margin:0">${t('certA')}</p><div class="who">${esc(S.name||t('student'))}</div><p style="margin:0;max-width:52ch">${t('certB',N)}</p><span class="sm muted">${esc(ds)}</span></div>`}
 
+window.NA={get S(){return S},setName(v){S.name=v;save()},lv,t,COL,N,esc,PASS,passed,LOC,render:()=>render()};
 /* routing and rendering */
 function route(){const h=location.hash.slice(1),m=h.match(/^level-(\d+)$/);if(m){const n=+m[1];if(n>=1&&n<=N)return {v:'level',i:n-1}}if(h==='review'||h==='progress')return {v:h};return {v:'path'}}
 let last='';
@@ -492,9 +494,9 @@ function act(a){const r=route(),i=r.i,d=ui.deck,z=ui.quiz;
   render()}
 function finishQuiz(i,z){GC('quiz-finished/level-'+(i+1)+'/'+(z.m==='test'?'level-test':['','basic','medium','advanced'][z.m]));if(z.m!=='test'){const p=Math.round(z.right/z.qs.length*100),k=i+'-'+z.m;S.prac=S.prac||{};S.prac[k]=Math.max(S.prac[k]||0,p);if(p>=PASS)confetti();addXP(0,'q');return}
   const pct=Math.round(z.right/z.qs.length*100),q=S.quiz[i]||{best:0,tries:0,passed:false},was=q.passed;
-  q.tries++;q.best=Math.max(q.best,pct);if(pct>=PASS)q.passed=true;S.quiz[i]=q;
+  q.tries++;q.best=Math.max(q.best,pct);if(pct>=PASS){q.passed=true;if(!q.at)q.at=Date.now()}S.quiz[i]=q;
   if(pct>=PASS)confetti();
-  if(q.passed&&!was){GC('level-passed/level-'+(i+1));addXP(30,'q');toast(i===N-1?t('tComplete'):t('tUnlock',i+2));if(allDone()&&!S.done){S.done=Date.now();save()}}else addXP(0,'q')}
+  if(q.passed&&!was){GC('level-passed/level-'+(i+1));addXP(30,'q');toast(i===N-1?t('tComplete'):t('tUnlock',i+2));if(allDone()&&!S.done){S.done=Date.now();save()}const ck=allDone()?'final':i;setTimeout(()=>CERT.open(ck),1100)}else addXP(0,'q')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act],[data-tab],[data-lesson],[data-pick],[data-lang],[data-qmode],[data-cmode]');if(!b||b.disabled)return;
   if(b.dataset.lang){setLang(b.dataset.lang);return}
   if(b.dataset.qmode){const m=b.dataset.qmode;ui.qmode=m==='test'?'test':+m;ui.quiz=null;render();$('.tiers')?.scrollIntoView({block:'nearest'});return}
