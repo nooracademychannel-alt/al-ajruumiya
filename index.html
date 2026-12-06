@@ -50,9 +50,9 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;gap:14px;padding-block:10px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-inline-end:auto}
-.logo{width:40px;height:40px;border-radius:12px;background:var(--b1);box-shadow:inset 0 0 0 2px var(--gold);display:grid;place-items:center;flex:none}
+.logo{width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--gold);display:grid;place-items:center;flex:none;overflow:hidden}.logo img{width:100%;height:100%;display:block}
 .brand b{display:block;font-size:17px;line-height:1.1}
-.brand span{font-family:var(--far);font-size:15px;color:var(--muted)}
+.brand div span{font-family:var(--far);font-size:15px;color:var(--muted)}
 .topnav{display:flex;gap:4px}
 .topnav a{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:500;min-height:42px}
 .topnav a.on{background:var(--soft);color:var(--acc)}
@@ -255,7 +255,7 @@ td.ar{font-size:23px;color:color-mix(in srgb,var(--c) 45%,#fff);text-align:right
  .tabbar a.on{color:var(--acc);background:var(--soft)}
  #app{padding-bottom:84px}
  .toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
- .brand span{display:none}
+ .brand div span{display:none}
  .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
  .stat{flex-direction:column;align-items:flex-start;gap:8px;padding:12px}
  .stat .ic{width:36px;height:36px;border-radius:11px}
@@ -269,7 +269,7 @@ td.ar{font-size:23px;color:color-mix(in srgb,var(--c) 45%,#fff);text-align:right
 </head>
 <body>
 <header><div class="wrap">
-  <a class="brand" href="#path"><span class="logo"><svg viewBox="-50 -50 100 100" width="28" height="28" aria-hidden="true"><rect x="-30" y="-30" width="60" height="60" rx="4" fill="#fff"/><rect x="-30" y="-30" width="60" height="60" rx="4" fill="#fff" transform="rotate(45)"/><circle r="14" fill="#14213d"/><circle r="6" fill="#d4a437"/></svg></span><div><b>Noor Academy</b><span>متن الآجرّوميّة</span></div></a>
+  <a class="brand" href="#path"><span class="logo"><img src="logo-256.png" alt="Noor Academy Channel"></span><div><b>Noor Academy</b><span>متن الآجرّوميّة</span></div></a>
   <nav class="topnav" id="topnav"></nav>
   <label class="langbox" for="langsel"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><select id="langsel" aria-label="Language"><option value="ar">العربية</option><option value="so">Soomaali</option><option value="fr">Français</option><option value="en">English</option></select></label>
   <span class="sync" id="sync" title="Saved on this device"></span>
@@ -466,7 +466,7 @@ function viewProgress(){const ds=[...Array(28)].map((_,i)=>dayAgo(27-i)),tot=LEV
    <div class="confirm" id="reset"><button class="btn ghost" style="--c:var(--bad)" data-act="reset1">${t('reset')}</button></div></div>
   </div></section>`}
 function certHTML(){const d=S.done?new Date(S.done):new Date();let ds;try{ds=d.toLocaleDateString(LOC[S.lang],{year:'numeric',month:'long',day:'numeric'})}catch(e){ds=d.toDateString()}
-  return `<div class="cert"><span class="logo" style="width:60px;height:60px;border-radius:18px"><svg viewBox="-50 -50 100 100" width="40" height="40" aria-hidden="true"><rect x="-30" y="-30" width="60" height="60" rx="4" fill="#fff"/><rect x="-30" y="-30" width="60" height="60" rx="4" fill="#fff" transform="rotate(45)"/><circle r="14" fill="#14213d"/><circle r="6" fill="#d4a437"/></svg></span><span class="sm muted">Noor Academy · ${t('certH')}</span><div class="ar" style="font-size:30px;color:var(--b1)">متن الآجرّوميّة</div><p style="margin:0">${t('certA')}</p><div class="who">${esc(S.name||t('student'))}</div><p style="margin:0;max-width:52ch">${t('certB',N)}</p><span class="sm muted">${esc(ds)}</span></div>`}
+  return `<div class="cert"><span class="logo" style="width:84px;height:84px"><img src="logo-256.png" alt="Noor Academy Channel"></span><span class="sm muted">Noor Academy · ${t('certH')}</span><div class="ar" style="font-size:30px;color:var(--b1)">متن الآجرّوميّة</div><p style="margin:0">${t('certA')}</p><div class="who">${esc(S.name||t('student'))}</div><p style="margin:0;max-width:52ch">${t('certB',N)}</p><span class="sm muted">${esc(ds)}</span></div>`}
 
 /* routing and rendering */
 function route(){const h=location.hash.slice(1),m=h.match(/^level-(\d+)$/);if(m){const n=+m[1];if(n>=1&&n<=N)return {v:'level',i:n-1}}if(h==='review'||h==='progress')return {v:h};return {v:'path'}}
