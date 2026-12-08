@@ -209,6 +209,9 @@ td.ar{font-size:23px;color:color-mix(in srgb,var(--c) 45%,#fff);text-align:right
 .sheet .wopt{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:4px}.sheet .wopt span{white-space:nowrap}
 .sheet .wopt .ar,.sheet .arw{font-size:19px;font-family:var(--far)}
 .sheet .ln{border-bottom:1px solid #999;height:30px}
+.sheet .lvh{font-size:18px;margin:26px 0 0;padding:8px 12px;background:#f4ecd6;border-radius:8px;color:#111;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.sheet .lvh .ar{font-size:22px}
+.sheet .lvpart+.lvpart{break-before:page;page-break-before:always}
+.sheet .kpart .lvh{font-size:15px;margin-top:16px}
 .sheet .key{break-before:page;page-break-before:always;margin-top:36px;border-top:2px dashed #bbb;padding-top:18px}
 .sheet .key li{margin:0 0 6px}.sheet .foot{margin-top:24px;color:#777;font-size:12px;text-align:center}
 @media print{
@@ -334,42 +337,44 @@ try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(fresh(),JSON.pars
 const t=(k,...a)=>String(((UI[S.lang]||UI.en)[k])??UI.en[k]??k).replace(/\{(\d)\}/g,(_,i)=>a[i]);
 const rtl=()=>S.lang==='ar';
 
-Object.assign(UI.en,{ws:'🖨 Level worksheet',wsT:'Worksheet',wsPrint:'🖨 Print / Save as PDF',wsBack:'Back to the level',wsHint:'Tip: choose “Print” → “Save as PDF” to keep it as a PDF.',wsName:'Name',wsDate:'Date',wsA:'A. Complete the matn',wsAq:'Write the missing words of Ibn Ājurrūm’s text from memory.',wsB:'B. Definitions',wsBq:'Explain each term in your own words.',wsC:'C. Complete the sentence',wsCq:'Choose the right word from the brackets and write it in.',wsD:'D. Choose the correct answer',wsDq:'Circle the right answer.',wsE:'E. Your own examples',wsEq:'Write one Arabic example of your own for each lesson.',wsK:'Answers (for the teacher)'});
-Object.assign(UI.ar,{ws:'🖨 ورقة عمل المستوى',wsT:'ورقة عمل',wsPrint:'🖨 اطبع / احفظ PDF',wsBack:'العودة إلى المستوى',wsHint:'نصيحة: اختر «طباعة» ثم «حفظ بصيغة PDF».',wsName:'الاسم',wsDate:'التاريخ',wsA:'أ. أكمل المتن',wsAq:'اكتب الكلمات الناقصة من متن ابن آجرّوم من حفظك.',wsB:'ب. التعريفات',wsBq:'عرّف كل مصطلح بأسلوبك.',wsC:'ج. أكمل الجملة',wsCq:'اختر الكلمة الصحيحة من بين القوسين واكتبها.',wsD:'د. اختر الإجابة الصحيحة',wsDq:'ضع دائرة حول الإجابة الصحيحة.',wsE:'هـ. أمثلة من عندك',wsEq:'اكتب مثالًا عربيًّا من عندك لكل درس.',wsK:'الإجابات (للمعلّم)'});
-Object.assign(UI.so,{ws:'🖨 Waraaqda shaqada heerka',wsT:'Waraaq shaqo',wsPrint:'🖨 Daabac / Ku kaydi PDF',wsBack:'Ku noqo heerka',wsHint:'Talo: «Daabac» → «Save as PDF» si aad PDF ugu kaydsato.',wsName:'Magaca',wsDate:'Taariikhda',wsA:'A. Dhammaystir matniga',wsAq:'Xafidaada ka qor erayada ka maqan qoraalka Ibnu Aajuruum.',wsB:'B. Qeexitaannada',wsBq:'Eray kasta erayadaada ku qeex.',wsC:'C. Dhammaystir weedha',wsCq:'Ka dooro erayga saxda ah kuwa qaansada ku jira, kadibna qor.',wsD:'D. Dooro jawaabta saxda ah',wsDq:'Goobaabin ku wareeji jawaabta saxda ah.',wsE:'E. Tusaalooyin adiga kuu gaar ah',wsEq:'Cashar kasta u qor hal tusaale Carabi ah oo adigu sameysay.',wsK:'Jawaabaha (macallinka)'});
-Object.assign(UI.fr,{ws:'🖨 Fiche du niveau',wsT:'Fiche d’exercices',wsPrint:'🖨 Imprimer / Enregistrer en PDF',wsBack:'Retour au niveau',wsHint:'Astuce : « Imprimer » → « Enregistrer en PDF » pour la garder.',wsName:'Nom',wsDate:'Date',wsA:'A. Complète le matn',wsAq:'Écris de mémoire les mots manquants du texte d’Ibn Ājurrūm.',wsB:'B. Définitions',wsBq:'Explique chaque terme avec tes mots.',wsC:'C. Complète la phrase',wsCq:'Choisis le bon mot entre parenthèses et écris-le.',wsD:'D. Choisis la bonne réponse',wsDq:'Entoure la bonne réponse.',wsE:'E. Tes propres exemples',wsEq:'Écris un exemple arabe à toi pour chaque leçon.',wsK:'Corrigé (pour l’enseignant)'});
+Object.assign(UI.en,{ws:'🖨 Worksheet: the whole matn',wsT:'Ājurrūmiyyah worksheet',wsAll:'all {0} levels, answers at the end',wsPrint:'🖨 Print / Save as PDF',wsBack:'Back to the level',wsHint:'Tip: choose “Print” → “Save as PDF” to keep it as a PDF.',wsName:'Name',wsDate:'Date',wsA:'A. Complete the matn',wsAq:'Write the missing words of Ibn Ājurrūm’s text from memory.',wsB:'B. Definitions',wsBq:'Explain each term in your own words.',wsC:'C. Complete the sentence',wsCq:'Choose the right word from the brackets and write it in.',wsD:'D. Choose the correct answer',wsDq:'Circle the right answer.',wsE:'E. Your own examples',wsEq:'Write one Arabic example of your own for each lesson.',wsK:'Answers (for the teacher)'});
+Object.assign(UI.ar,{ws:'🖨 ورقة عمل المتن كاملًا',wsT:'ورقة عمل الآجرّوميّة',wsAll:'جميع المستويات ({0})، والإجابات في آخرها',wsPrint:'🖨 اطبع / احفظ PDF',wsBack:'العودة إلى المستوى',wsHint:'نصيحة: اختر «طباعة» ثم «حفظ بصيغة PDF».',wsName:'الاسم',wsDate:'التاريخ',wsA:'أ. أكمل المتن',wsAq:'اكتب الكلمات الناقصة من متن ابن آجرّوم من حفظك.',wsB:'ب. التعريفات',wsBq:'عرّف كل مصطلح بأسلوبك.',wsC:'ج. أكمل الجملة',wsCq:'اختر الكلمة الصحيحة من بين القوسين واكتبها.',wsD:'د. اختر الإجابة الصحيحة',wsDq:'ضع دائرة حول الإجابة الصحيحة.',wsE:'هـ. أمثلة من عندك',wsEq:'اكتب مثالًا عربيًّا من عندك لكل درس.',wsK:'الإجابات (للمعلّم)'});
+Object.assign(UI.so,{ws:'🖨 Waraaq shaqo: matniga oo dhan',wsT:'Waraaqda shaqada Aajuruumiyya',wsAll:'dhammaan {0}-da heer, jawaabaha dhammaadka',wsPrint:'🖨 Daabac / Ku kaydi PDF',wsBack:'Ku noqo heerka',wsHint:'Talo: «Daabac» → «Save as PDF» si aad PDF ugu kaydsato.',wsName:'Magaca',wsDate:'Taariikhda',wsA:'A. Dhammaystir matniga',wsAq:'Xafidaada ka qor erayada ka maqan qoraalka Ibnu Aajuruum.',wsB:'B. Qeexitaannada',wsBq:'Eray kasta erayadaada ku qeex.',wsC:'C. Dhammaystir weedha',wsCq:'Ka dooro erayga saxda ah kuwa qaansada ku jira, kadibna qor.',wsD:'D. Dooro jawaabta saxda ah',wsDq:'Goobaabin ku wareeji jawaabta saxda ah.',wsE:'E. Tusaalooyin adiga kuu gaar ah',wsEq:'Cashar kasta u qor hal tusaale Carabi ah oo adigu sameysay.',wsK:'Jawaabaha (macallinka)'});
+Object.assign(UI.fr,{ws:'🖨 Fiche : tout le matn',wsT:'Fiche d’exercices de l’Ājurrūmiyyah',wsAll:'les {0} niveaux, corrigé à la fin',wsPrint:'🖨 Imprimer / Enregistrer en PDF',wsBack:'Retour au niveau',wsHint:'Astuce : « Imprimer » → « Enregistrer en PDF » pour la garder.',wsName:'Nom',wsDate:'Date',wsA:'A. Complète le matn',wsAq:'Écris de mémoire les mots manquants du texte d’Ibn Ājurrūm.',wsB:'B. Définitions',wsBq:'Explique chaque terme avec tes mots.',wsC:'C. Complète la phrase',wsCq:'Choisis le bon mot entre parenthèses et écris-le.',wsD:'D. Choisis la bonne réponse',wsDq:'Entoure la bonne réponse.',wsE:'E. Tes propres exemples',wsEq:'Écris un exemple arabe à toi pour chaque leçon.',wsK:'Corrigé (pour l’enseignant)'});
 function wsRng(seed){let x=seed*9301+49297;return()=>{x=(x*9301+49297)%233280;return x/233280}}
 function wsShuf(a,seed){const r=wsRng(seed),b=a.slice();for(let k=b.length-1;k>0;k--){const j=Math.floor(r()*(k+1));[b[k],b[j]]=[b[j],b[k]]}return b}
 function wsGap(m,seed){const r=wsRng(seed+7);let n=0,prev=false;const ws=m.split(' ');return ws.map((w,k)=>{const core=w.replace(/[،.:؛…«»()]/g,'');const pick=core.length>=3&&k>0&&!prev&&(r()<0.2||n===0&&k>=Math.min(3,ws.length-1));prev=pick;if(!pick)return {w,g:false};n++;return {w,g:true,core,tail:w.slice(w.indexOf(core)+core.length),head:w.slice(0,w.indexOf(core))}})}
-function viewSheet(i){const L=lv(i),B=LEVELS[i],seed=500+i;
-  if(!unlocked(i))return viewLevel(i);
-  GC('worksheet/level-'+(i+1));
+function wsPart(i){const L=lv(i),B=LEVELS[i],seed=500+i;
   const mt=L.lessons.map((l,j)=>({l,g:wsGap(l.m,seed+j)}));
-  const cards=wsShuf(L.cards.map((c,j)=>({c,j})),seed).slice(0,8);
+  const cards=wsShuf(L.cards.map((c,j)=>({c,j})),seed).slice(0,5);
   const qs=L.quiz.map((q,j)=>({q,j,fill:B.quiz[j]&&B.quiz[j][5]==='fill'}));
-  const fills=wsShuf(qs.filter(x=>x.fill),seed+1).slice(0,6).map(x=>{const [sen]=String(x.q[0]).split('|');return {sen,o:wsShuf(x.q[1],seed+x.j),a:x.q[1][x.q[2]]}});
-  const mcs=wsShuf(qs.filter(x=>!x.fill),seed+2).slice(0,8).map(x=>({t:x.q[0],o:x.q[1],a:x.q[2]}));
+  const fills=wsShuf(qs.filter(x=>x.fill),seed+1).slice(0,4).map(x=>{const [sen]=String(x.q[0]).split('|');return {sen,o:wsShuf(x.q[1],seed+x.j),a:x.q[1][x.q[2]]}});
+  const mcs=wsShuf(qs.filter(x=>!x.fill),seed+2).slice(0,5).map(x=>({t:x.q[0],o:x.q[1],a:x.q[2]}));
   const AR=s=>/[؀-ۿ]/.test(s)&&!/[A-Za-z]/.test(s);
   const opt=o=>AR(o)?`<span class="ar">${esc(o)}</span>`:AW(esc(o));
-  const L5='ABCDEFGH';
-  return `<section class="band"><div class="wrap"><div class="wsbar"><a class="btn ghost" style="--c:${COL[i]}" href="#level-${i+1}">${back()} ${t('wsBack')}</a><button class="btn" style="--c:${COL[i]}" onclick="print()">${t('wsPrint')}</button></div><p class="sm muted wshint" style="text-align:center;margin:0">${t('wsHint')}</p>
-  <div class="sheet" dir="${D()}">
-   <div class="wh"><img src="logo-256.png" alt=""><div><h1>${t('wsT')} · ${t('lvl',i+1)}: ${esc(L.en)}</h1><div class="sub">Noor Academy · ${esc(t('fromMatn'))}</div></div><div class="tar ar">${L.ar}</div></div>
-   <div class="nd"><span>${t('wsName')}:</span><span>${t('wsDate')}:</span></div>
+  const L5='ABCDEFGH',hd=`<h3 class="lvh">${t('lvl',i+1)}: ${esc(L.en)} <span class="ar">${L.ar}</span></h3>`;
+  const q=`<div class="lvpart">${hd}
    <h2>${t('wsA')}</h2><p class="q">${t('wsAq')}</p>
    <ol>${mt.map(x=>`<li><div class="sent">${x.g.map(p=>p.g?`${esc(p.head)}&rlm;<span class="gap">&nbsp;</span>&rlm;${esc(p.tail)}`:esc(p.w)).join(' ')}</div></li>`).join('')}</ol>
    <h2>${t('wsB')}</h2><p class="q">${t('wsBq')}</p>
    <table>${cards.map((x,k)=>`<tr><td class="n">${k+1}</td><td class="w">${esc(x.c[0])}</td><td><div class="ln"></div><div class="ln"></div></td></tr>`).join('')}</table>
    ${fills.length?`<h2>${t('wsC')}</h2><p class="q">${t('wsCq')}</p><ol>${fills.map(f=>`<li><div class="sent">${esc(f.sen).replace('___','<span class="gap">&nbsp;</span>')}</div><div class="sent" style="font-size:19px;line-height:1.6">( ${f.o.map(esc).join(' ، ')} )</div></li>`).join('')}</ol>`:''}
    ${mcs.length?`<h2>${t('wsD')}</h2><p class="q">${t('wsDq')}</p><ol>${mcs.map(m=>`<li><div>${AR(m.t)?`<span class="ar" style="font-size:19px">${esc(m.t)}</span>`:AW(esc(m.t))}</div><div class="wopt">${m.o.map((o,k)=>`<span>${L5[k]}) ${opt(o)}</span>`).join('')}</div></li>`).join('')}</ol>`:''}
-   <h2>${t('wsE')}</h2><p class="q">${t('wsEq')}</p>
-   <ol>${L.lessons.map(l=>`<li>${esc(l.t)}<div class="ln"></div></li>`).join('')}</ol>
-   <div class="key"><h2>${t('wsK')} · ${t('lvl',i+1)}</h2>
+  </div>`;
+  const k=`<div class="kpart">${hd}
     <p><b>A.</b></p><ol>${mt.map(x=>`<li class="sent" style="font-size:18px;line-height:1.9">${x.g.map(p=>p.g?`${esc(p.head)}<b>${esc(p.core)}</b>${esc(p.tail)}`:esc(p.w)).join(' ')}</li>`).join('')}</ol>
     <p><b>B.</b></p><ol>${cards.map(x=>`<li><span class="ar" style="font-size:18px">${esc(x.c[0])}</span>: ${AW(esc(x.c[1]))}</li>`).join('')}</ol>
     ${fills.length?`<p><b>C.</b></p><ol>${fills.map(f=>`<li class="sent" style="font-size:18px;line-height:1.8">${esc(f.sen).replace('___','<b>'+esc(f.a)+'</b>')}</li>`).join('')}</ol>`:''}
     ${mcs.length?`<p><b>D.</b></p><ol>${mcs.map(m=>`<li>${L5[m.a]}) ${opt(m.o[m.a])}</li>`).join('')}</ol>`:''}
-   </div>
+  </div>`;
+  return {q,k}}
+function viewSheet(){GC('worksheet/full');const parts=LEVELS.map((_,i)=>wsPart(i));
+  return `<section class="band"><div class="wrap"><div class="wsbar"><a class="btn ghost" href="#path">${back()} ${t('back')}</a><button class="btn" onclick="print()">${t('wsPrint')}</button></div><p class="sm muted wshint" style="text-align:center;margin:0">${t('wsHint')}</p>
+  <div class="sheet" dir="${D()}">
+   <div class="wh"><img src="logo-256.png" alt=""><div><h1>${t('wsT')}</h1><div class="sub">Noor Academy · ${esc(t('fromMatn'))} · ${t('wsAll',N)}</div></div><div class="tar ar">متن الآجرّوميّة</div></div>
+   <div class="nd"><span>${t('wsName')}:</span><span>${t('wsDate')}:</span></div>
+   ${parts.map(p=>p.q).join('')}
+   <div class="key"><h1 style="font-size:21px;margin:0 0 6px;color:#111">${t('wsK')}</h1>${parts.map(p=>p.k).join('')}</div>
    <div class="foot">Noor Academy · learn.nooracademychannel.com/al-ajruumiya</div>
   </div></div></section>`}
 /* matn audio: Dr. ʿAbd al-ʿAzīz al-Ṣīnī's reading, streamed from a-alqasim.com; one clip per lesson */
@@ -480,7 +485,7 @@ function viewHome(){const c=current(),L=lv(c),tx=xpOn(today()),np=npassed();
     <div class="stat"><span class="ic" style="background:var(--sun)">${ic('bolt')}</span><div><b>${totalXP()}</b><span>${t('xp')}</span></div></div>
     <div class="stat"><span class="ic" style="background:var(--leaf)">${ic('trophy')}</span><div><b>${np}/${N}</b><span>${t('passedLv')}</span></div></div>
   </div></div></section>
-  <section class="band"><div class="wrap"><div class="sec-h"><div><h2>${t('pathT')}</h2><p>${t('pathS',PASS)}</p></div><span class="pill ok">${ic('star',16)} ${t('nDone',np,N)}</span></div>
+  <section class="band"><div class="wrap"><div class="sec-h"><div><h2>${t('pathT')}</h2><p>${t('pathS',PASS)}</p></div><span class="pill ok">${ic('star',16)} ${t('nDone',np,N)}</span></div><p style="margin:0 0 16px"><a class="btn soft" href="#sheet">${t('ws')}</a></p>
   <div class="tiles">${LEVELS.map((_,i)=>tile(i)).join('')}</div></div></section>`}
 function tile(i){const L=lv(i),u=unlocked(i),p=passed(i),q=S.quiz[i];
   const chip=p?`<span class="pill ok">${t('passedP',q.best)}</span>`:u?`<span class="pill go">${readCount(i)?t('inProg'):t('open')}</span>`:`<span class="pill lk">${t('locked')}</span>`;
@@ -493,7 +498,7 @@ function viewLevel(i){const L=lv(i),c=COL[i];
   const q=S.quiz[i];
   return `<section class="band lvband" style="--c:${c}"><div class="wrap"><a class="back" href="#path">${back()} ${t('back')}</a>
   <div class="lvhead"><div><span class="kick">${t('lvOf',i+1,N)}</span><div class="ar">${L.ar}</div><h1>${esc(L.en)}</h1>
-  <div class="chips"><span>${t('lLearned',readCount(i),L.lessons.length)}</span><span>${t('cMastered',mastered(i),L.cards.length)}</span>${q?`<span>${t('best',q.best)}</span>`:''}</div><a class="btn ghost" style="margin-top:12px;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)" href="#sheet-${i+1}">${t('ws')}</a></div>${medal(i,true)}</div></div></section>
+  <div class="chips"><span>${t('lLearned',readCount(i),L.lessons.length)}</span><span>${t('cMastered',mastered(i),L.cards.length)}</span>${q?`<span>${t('best',q.best)}</span>`:''}</div></div>${medal(i,true)}</div></div></section>
   <section class="band"><div class="wrap" style="--c:${c}">
   <div class="seg" role="tablist">${[['learn','book'],['cards','cards'],['quiz',allRead(i)?'star':'lock']].map(([k,n])=>`<button role="tab" aria-selected="${ui.tab===k}" class="${ui.tab===k?'on':''}" data-tab="${k}">${ic(n,18)}${t(k)}</button>`).join('')}</div>
   <div id="pane">${ui.tab==='learn'?paneLearn(i):ui.tab==='cards'?paneCards(i):paneQuiz(i)}</div></div></section>`}
@@ -577,13 +582,13 @@ function certHTML(){const d=S.done?new Date(S.done):new Date();let ds;try{ds=d.t
 
 window.NA={get S(){return S},setName(v){S.name=v;save()},lv,t,COL,N,esc,PASS,passed,LOC,render:()=>render()};
 /* routing and rendering */
-function route(){const h=location.hash.slice(1),m=h.match(/^level-(\d+)$/);if(m){const n=+m[1];if(n>=1&&n<=N)return {v:'level',i:n-1}}const w=h.match(/^sheet-(\d+)$/);if(w){const n=+w[1];if(n>=1&&n<=N)return {v:'sheet',i:n-1}}if(h==='review'||h==='progress')return {v:h};return {v:'path'}}
+function route(){const h=location.hash.slice(1),m=h.match(/^level-(\d+)$/);if(m){const n=+m[1];if(n>=1&&n<=N)return {v:'level',i:n-1}}if(h==='sheet'||/^sheet-\d+$/.test(h))return {v:'sheet'};if(h==='review'||h==='progress')return {v:h};return {v:'path'}}
 let last='';
 function applyLang(){document.documentElement.lang=S.lang;document.documentElement.dir=rtl()?'rtl':'ltr';$('#langsel').value=S.lang;setSync(!!cloud)}
 function render(){const r=route(),key=r.v+(r.i??'');
   if(key!==last){if(r.v==='level'){ui.tab='learn';const f=LEVELS[r.i].lessons.findIndex((_,j)=>!S.read[r.i+'-'+j]);ui.lesson=f<0?0:f}ui.quiz=null;ui.deck=null;last=key;window.scrollTo(0,0)}
   applyLang();nav();
-  $('#app').innerHTML=r.v==='sheet'?viewSheet(r.i):r.v==='level'?viewLevel(r.i):r.v==='review'?viewReview():r.v==='progress'?viewProgress():viewHome();audSync()}
+  $('#app').innerHTML=r.v==='sheet'?viewSheet():r.v==='level'?viewLevel(r.i):r.v==='review'?viewReview():r.v==='progress'?viewProgress():viewHome();audSync()}
 window.addEventListener('hashchange',render);
 function setLang(l){if(!UI[l])return;GC('language/'+l);S.lang=l;S.langSet=true;save();render()}
 
