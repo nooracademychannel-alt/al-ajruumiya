@@ -191,6 +191,7 @@ td{padding:14px;border-bottom:1px solid var(--line);vertical-align:top}
 tr:last-child td{border-bottom:0}
 td.ar{font-size:23px;color:color-mix(in srgb,var(--c) 45%,#fff);text-align:right;white-space:nowrap}
 .lfoot{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.aud{background:#16244a;border:1px solid rgba(226,185,85,.45);border-radius:18px;padding:14px 16px}.aud .at{font-weight:600;color:#f2c94c;font-size:15px}.ap{display:flex;align-items:center;gap:12px;margin:10px 0 8px}.ap .pp{width:48px;height:48px;border-radius:50%;border:0;background:var(--gold);color:#14213d;font-size:18px;cursor:pointer;flex:none}.ap .bar{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.14);overflow:hidden;cursor:pointer}.ap .bar i{display:block;height:100%;width:0;background:var(--gold)}.ap .tm{font-size:13px;min-width:86px;text-align:end;font-variant-numeric:tabular-nums;color:#c9d2e6}.apb{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.lesson .apb .btn{min-height:38px;padding:6px 14px;font-size:14px}.lesson .apb .btn.on{background:var(--gold);color:#14213d;box-shadow:none}.aud .hint{margin:8px 0 0;font-size:13px;color:#c9d2e6}
 /* cards */
 .flash{display:grid;justify-items:center;gap:18px}
 .fc{width:min(580px,100%);aspect-ratio:16/10;max-width:100%;perspective:1200px;border:0;background:none;padding:0}
@@ -304,6 +305,33 @@ let S=fresh();
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(fresh(),JSON.parse(raw))}catch(e){}
 const t=(k,...a)=>String(((UI[S.lang]||UI.en)[k])??UI.en[k]??k).replace(/\{(\d)\}/g,(_,i)=>a[i]);
 const rtl=()=>S.lang==='ar';
+/* matn audio: Dr. ʿAbd al-ʿAzīz al-Ṣīnī's reading, streamed from a-alqasim.com; one clip per lesson */
+const AUDSRC='https://files.a-alqasim.com/audio/Mutoon/AbdulAzizAsSini/0403AlAajurrumiyyah_AbdulAzizAsSini.mp3';
+const AUDT={"45:الكلامُ هو":[13.11,17.17],"48:وأقسامُه ث":[16.47,21.91],"185:فالاسمُ يُ":[21.21,48.25],"85:الإعرابُ ه":[49.37,57.73],"153:وأقسامُه أ":[57.03,72.15],"56:للرفعِ أرب":[74.61,80.57],"72:وللنصبِ خم":[124.61,132.01],"50:وللخفضِ ثل":[172.45,178.44],"35:وللجزمِ عل":[203.72,208.7],"65:المعرباتُ ":[226.52,234.14],"245:الأفعالُ ث":[311.8,337.84],"111:فالنواصبُ ":[337.14,348.06],"212:والجوازمُ ":[347.36,369.08],"98:المرفوعاتُ":[371.88,401.32],"159:وهو الاسمُ":[454.74,470.32],"97:المبتدأُ ه":[496.46,506.06],"167:فأمّا كانَ":[572.42,589.16],"103:وأمّا إنَّ":[602.02,613.02],"159:وأمّا ظننت":[627.68,644.76],"64:النعتُ تاب":[652.08,660.6],"111:وحروفُ الع":[706.24,716.64],"148:التوكيدُ ت":[734.6,767.26],"100:المنصوباتُ":[792.42,834.9],"118:المصدرُ هو":[874.02,886.18],"104:ظرفُ الزما":[904.84,928.26],"120:الحالُ هو ":[941.4,972.12],"86:وحروفُ الا":[996.04,1006.1],"101:اعلمْ أنّ ":[1063.06,1098.82],"151:المفعولُ م":[1126.56,1148.12],"250:المخفوضاتُ":[1169.26,1194.2],"211:وأمّا ما ي":[1193.81,1218.08]};
+Object.assign(UI.en,{audT:'🎧 Listen to the matn: read by Dr. ʿAbd al-ʿAzīz al-Ṣīnī',audRep:'Repeat',audHint:'Plays only this lesson’s part of the matn. Turn on 🔁 to loop it while you memorise; 0.75× / 0.5× slows it down.'});
+Object.assign(UI.ar,{audT:'🎧 استمع إلى المتن بصوت د. عبد العزيز الصيني',audRep:'كرّر',audHint:'يُشغَّل جزء هذا الدرس من المتن فقط. فعّل 🔁 ليتكرّر أثناء الحفظ، و0.75× / 0.5× للإبطاء.'});
+Object.assign(UI.so,{audT:'🎧 Dhegeyso matniga: akhriska Dr. Cabdulcasiis as-Siini',audRep:'Ku celi',audHint:'Waxa la dhegeysanayaa qaybta matniga ee casharkan oo keliya. Shid 🔁 si uu u soo noqnoqdo inta aad xifdinayso; 0.75× / 0.5× waa gaabis.'});
+Object.assign(UI.fr,{audT:'🎧 Écouter le matn : lu par Dr ʿAbd al-ʿAzīz aṣ-Ṣīnī',audRep:'Répéter',audHint:'Ne joue que la partie du matn de cette leçon. Active 🔁 pour la répéter pendant la mémorisation ; 0,75× / 0,5× la ralentit.'});
+const AU=new Audio();AU.preload='none';let AP={k:'',rep:false,rate:1,n:0};
+const gIdx=(i,j)=>{const m=LEVELS[i].lessons[j].m;return m.length+':'+m.slice(0,10)};
+const clip=()=>AUDT[AP.k]||[0,0];
+const mmss=x=>{x=Math.max(0,Math.round(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
+function audHTML(i,j){const k=gIdx(i,j);if(!AUDT[k])return '';
+ return `<div class="aud" id="ap"><div class="at">${t('audT')}</div><div class="ap" dir="ltr"><button class="pp" id="pp" data-au="play" aria-label="play">▶</button><div class="bar" id="apbarw"><i id="apbar"></i></div><span class="tm" id="tm"></span></div><div class="apb"><button class="btn ghost ${AP.rep?'on':''}" data-au="rep">🔁 ${t('audRep')} <span id="repn"></span></button><button class="btn ghost" data-au="spd">${AP.rate}×</button></div><p class="hint">${t('audHint')}</p></div>`}
+function audUI(){if(!$('#ap'))return;$('#pp').textContent=AU.paused?'▶':'⏸';const [a,z]=clip(),c=Math.min(Math.max(AU.currentTime-a,0),z-a);
+ $('#apbar').style.width=(AU.src?c/(z-a)*100:0)+'%';$('#tm').textContent=mmss(AU.src?c:0)+' / '+mmss(z-a);$('#repn').textContent=AP.rep&&AP.n?'×'+AP.n:''}
+function audReady(f){if(!AU.src)AU.src=AUDSRC;if(AU.readyState>=1)f();else{AU.preload='metadata';AU.addEventListener('loadedmetadata',f,{once:true});AU.load()}}
+function audSync(){const r=route();const k=(r.v==='level'&&ui.tab==='learn'&&unlocked(r.i))?gIdx(r.i,Math.min(ui.lesson,LEVELS[r.i].lessons.length-1)):'';
+ if(k!==AP.k){AU.pause();AP.k=k;AP.n=0;if(AUDT[k]&&AU.readyState>=1)AU.currentTime=clip()[0]}audUI()}
+function audClick(a,ev){if(a==='play'){if(!AU.paused){AU.pause();return audUI()}
+  audReady(()=>{const [x,z]=clip();if(AU.currentTime<x||AU.currentTime>=z-.3)AU.currentTime=x;AU.playbackRate=AP.rate;AU.play();GC('audio-play/'+location.hash.slice(1)+'-'+(ui.lesson+1));audUI()})}
+ else if(a==='rep'){AP.rep=!AP.rep;AP.n=0;ev.classList.toggle('on',AP.rep);audUI()}
+ else if(a==='spd'){AP.rate=AP.rate==1?0.75:AP.rate==0.75?0.5:1;AU.playbackRate=AP.rate;ev.textContent=AP.rate+'×'}}
+AU.addEventListener('timeupdate',()=>{if(!AUDT[AP.k])return;const [a,z]=clip();
+ if(AU.currentTime>=z){if(AP.rep){AP.n++;AU.currentTime=a;AU.play()}else{AU.pause();AU.currentTime=a}}audUI()});
+['play','pause','loadedmetadata'].forEach(e=>AU.addEventListener(e,audUI));
+document.addEventListener('click',e=>{const w=e.target.closest('#apbarw');if(!w)return;audReady(()=>{const [x,z]=clip(),r=w.getBoundingClientRect();AU.currentTime=x+(z-x)*Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));audUI()})});
+
 const back=()=>rtl()?'→':'←', fwd=()=>rtl()?'←':'→';
 const I={home:'<path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',cards:'<rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',flame:'<path d="M12 22a7 7 0 0 0 7-7c0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-3 3-5 5-5 8a7 7 0 0 0 7 7z"/>',bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 21h8M9 17h6v4H9z"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',check:'<path d="m5 12 5 5L20 7"/>',book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7"/>',star:'<path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>'};
 const ic=(n,s)=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"${s?` style="width:${s}px;height:${s}px"`:''}>${I[n]}</svg>`;
@@ -409,6 +437,7 @@ function paneLearn(i){const L=lv(i);const j=Math.min(ui.lesson,L.lessons.length-
   return `<div class="learn"><div class="lsn">${L.lessons.map((x,k)=>`<button class="${k===j?'on':''} ${S.read[i+'-'+k]?'done':''}" data-lesson="${k}"><span class="dot">${S.read[i+'-'+k]?ic('check',16):k+1}</span><span>${esc(x.t)}</span></button>`).join('')}</div>
   <article class="lesson"><div><span class="sm muted">${t('lessonOf',j+1,L.lessons.length)}</span><h2>${esc(s.t)}</h2></div>
   <div class="matn"><small>${t('fromMatn')}</small><p>${s.m}</p></div>
+  ${audHTML(i,j)}
   <p class="expl" dir="${D()}">${AW(s.x)}</p>
   <div><h3 style="margin-bottom:10px">${t('keyPts')}</h3><ul class="pts">${s.p.map(x=>`<li dir="${D()}">${AW(x)}</li>`).join('')}</ul></div>
   <div><h3 style="margin-bottom:10px">${t('examples')}</h3><div class="tablewrap"><table class="stack"><thead><tr><th>${t('cAr')}</th>${mean?`<th>${t('cMean')}</th>`:''}<th>${t('cNote')}</th></tr></thead><tbody>${s.e.map(r=>`<tr><td class="ar">${r[0]}</td>${mean?`<td dir="auto">${esc(r[1])}</td>`:''}<td class="muted" dir="${D()}">${AW(r[2])}</td></tr>`).join('')}</tbody></table></div></div>
@@ -487,7 +516,7 @@ function applyLang(){document.documentElement.lang=S.lang;document.documentEleme
 function render(){const r=route(),key=r.v+(r.i??'');
   if(key!==last){if(r.v==='level'){ui.tab='learn';const f=LEVELS[r.i].lessons.findIndex((_,j)=>!S.read[r.i+'-'+j]);ui.lesson=f<0?0:f}ui.quiz=null;ui.deck=null;last=key;window.scrollTo(0,0)}
   applyLang();nav();
-  $('#app').innerHTML=r.v==='level'?viewLevel(r.i):r.v==='review'?viewReview():r.v==='progress'?viewProgress():viewHome()}
+  $('#app').innerHTML=r.v==='level'?viewLevel(r.i):r.v==='review'?viewReview():r.v==='progress'?viewProgress():viewHome();audSync()}
 window.addEventListener('hashchange',render);
 function setLang(l){if(!UI[l])return;GC('language/'+l);S.lang=l;S.langSet=true;save();render()}
 
@@ -507,7 +536,7 @@ function finishQuiz(i,z){GC('quiz-finished/level-'+(i+1)+'/'+(z.m==='test'?'leve
   q.tries++;q.best=Math.max(q.best,pct);if(pct>=PASS){q.passed=true;if(!q.at)q.at=Date.now()}S.quiz[i]=q;
   if(pct>=PASS)confetti();
   if(q.passed&&!was){GC('level-passed/level-'+(i+1));addXP(30,'q');toast(i===N-1?t('tComplete'):t('tUnlock',i+2));if(allDone()&&!S.done){S.done=Date.now();save()}const ck=allDone()?'final':i;setTimeout(()=>CERT.open(ck),1100)}else addXP(0,'q')}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act],[data-tab],[data-lesson],[data-pick],[data-lang],[data-qmode],[data-cmode]');if(!b||b.disabled)return;
+document.addEventListener('click',e=>{const au=e.target.closest('[data-au]');if(au){audClick(au.dataset.au,au);return}const b=e.target.closest('[data-act],[data-tab],[data-lesson],[data-pick],[data-lang],[data-qmode],[data-cmode]');if(!b||b.disabled)return;
   if(b.dataset.lang){setLang(b.dataset.lang);return}
   if(b.dataset.qmode){const m=b.dataset.qmode;ui.qmode=m==='test'?'test':+m;ui.quiz=null;render();$('.tiers')?.scrollIntoView({block:'nearest'});return}
   if(b.dataset.cmode){ui.cmode=+b.dataset.cmode;ui.deck=null;render();return}
